@@ -21,7 +21,7 @@ class ExamenController extends Controller
                                 return $query->where('id_matiere', $idMatiere);
                             })
                             ->orderBy('id', 'desc') // Modification ici pour afficher les derniers examens en premier
-                            ->paginate(10);
+                            ->paginate(6);
 
         return view('examens.index', compact('examens', 'etudiants', 'matieres', 'idMatiere'));
     }
@@ -42,34 +42,38 @@ class ExamenController extends Controller
         return view('examens.create', compact('etudiants', 'matieres', 'id_classe', 'id_matiere', 'examens', 'classes'));
     }
 
-    public function store(Request $request){
-        $currentDate = Carbon::now(); // Date actuelle
-        $trimesters = [
-            'Trimestre I' => '2024-12-31',
-            'Trimestre II' => '2025-05-31',
-            'Trimestre III' => '2025-08-30',
-        ];
+    public function store(Request $request)
+{
+    $currentDate = Carbon::now(); // Date actuelle
+    $trimesters = [
+        'Trimestre I' => '2024-12-31',
+        'Trimestre II' => '2025-05-31',
+        'Trimestre III' => '2025-08-30',
+    ];
 
-        $trimestre = $request->input('trimestre');
+    $trimestre = $request->input('trimestre');
 
-        // Debugging
-        \Log::info('Current Date: ' . $currentDate);
-        \Log::info('Trimester Deadline: ' . $trimesters[$trimestre]);
+    // Vérifiez si la date limite pour le trimestre est dépassée
+    if (isset($trimesters[$trimestre]) && $currentDate->isBefore(Carbon::parse($trimesters[$trimestre]))) {
+        return redirect()->back()->withErrors(['message' => 'La date limite pour ajouter des notes pour ' . $trimestre . ' n\'est pas encore atteinte.']);
+    }
 
-        // Vérifiez si la date limite pour le trimestre est dépassée
-        if (isset($trimesters[$trimestre]) && $currentDate->isBefore(Carbon::parse($trimesters[$trimestre]))) {
-            return redirect()->back()->withErrors(['message' => 'La date limite pour ajouter des notes pour ' . $trimestre . ' n\'est pas encore atteinte.']);
-        }
-
-
-
+    // Validation des données avec messages personnalisés
     $request->validate([
         'id_classe' => 'required|exists:classes,id',
         'id_matiere' => 'required|exists:matieres,id',
         'id_etudiant' => 'required|exists:etudiants,id',
         'trimestre' => 'required|in:Trimestre I,Trimestre II,Trimestre III',
         'note' => 'nullable|numeric|min:0|max:20',
+    ], [
+        'note.max' => 'La note ne peut pas être supérieure à 20.', // Message personnalisé
+        'note.min' => 'La note doit être au moins 0.', // Message personnalisé
     ]);
+
+    // Vérifier si la note est supérieure à 20 (cette vérification est redondante ici)
+    if ($request->note > 20) {
+        return redirect()->back()->withErrors(['message' => 'La note ne peut pas être supérieure à 20.']);
+    }
 
     // Vérifier si le coefficient existe pour cette matière et classe
     $coefficient = Coefficient::where('id_matiere', $request->id_matiere)
