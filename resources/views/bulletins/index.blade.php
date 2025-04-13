@@ -105,9 +105,9 @@
                                 <tr>
                                     <td>{{ $matiere }}</td>
                                     <td>{{ $noteTrimestres['coefficient'] }}</td>
-                                    <td>{{ $noteTrimestres['Trimestre I'] }}</td>
-                                    <td>{{ $noteTrimestres['Trimestre II'] }}</td>
-                                    <td>{{ $noteTrimestres['Trimestre III'] }}</td>
+                                    <td>{{ $noteTrimestres['Trimestre I'] !== null ? number_format($noteTrimestres['Trimestre I'], 2) : 'N/A' }}</td>
+                                    <td>{{ $noteTrimestres['Trimestre II'] !== null ? number_format($noteTrimestres['Trimestre II'], 2) : 'N/A' }}</td>
+                                    <td>{{ $noteTrimestres['Trimestre III'] !== null ? number_format($noteTrimestres['Trimestre III'], 2) : 'N/A' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

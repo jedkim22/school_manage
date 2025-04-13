@@ -118,7 +118,7 @@ class ExamenController extends Controller
             }
 
             // Assigner la note au bon trimestre
-            $notes[$matiereNom][$examen->trimestre] = $examen->note;
+            $notes[$matiereNom][$examen->trimestre] = $examen->note * $notes[$matiereNom]['coefficient']; // Note pondérée
 
             // Ajouter la note au total et le coefficient
             if ($examen->note !== null) {
@@ -126,6 +126,7 @@ class ExamenController extends Controller
                 $moyennesTrimestre[$examen->trimestre]['coefficients'] += $notes[$matiereNom]['coefficient'];
             }
         }
+
 
         // Calculer la moyenne générale
         $moyenneGenerale = 0;
