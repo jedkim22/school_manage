@@ -29,39 +29,63 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dash.index')
     ->middleware('auth');
 
-Route::resource('etudiants', EtudiantController::class);
-Route::resource('classes', ClasseController::class);
+Route::resource('etudiants', EtudiantController::class)
+    ->middleware('auth');
+Route::resource('classes', ClasseController::class)
+    ->middleware('auth');
 
 
-Route::get('/coefficient', [CoefficientController::class, 'index'])->name('coef.index');
-Route::get('/coefficient/create', [CoefficientController::class, 'create'])->name('coef.create');
-Route::post('/coefficient', [CoefficientController::class, 'store'])->name('coef.store');
-Route::get('/coefficients/{id_classe}/{id_matiere}', [CoefficientController::class, 'getCoefficient']);
+Route::get('/coefficient', [CoefficientController::class, 'index'])
+    ->name('coef.index')
+    ->middleware('auth');
+Route::get('/coefficient/create', [CoefficientController::class, 'create'])
+    ->name('coef.create')
+    ->middleware('auth');
+Route::post('/coefficient', [CoefficientController::class, 'store'])
+    ->name('coef.store')
+    ->middleware('auth');
+Route::get('/coefficients/{id_classe}/{id_matiere}', [CoefficientController::class, 'getCoefficient'])
+    ->middleware('auth');
 
 
-Route::resource('/matiere', MatiereController::class);
+Route::resource('/matiere', MatiereController::class)
+    ->middleware('auth');
 // Route::get('/matiere', [MatiereController::class, 'index'])->name('mat.index');
 // Route::get('/matiere/create', [MatiereController::class, 'create'])->name('mat.create');
 // Route::post('/matiere', [MatiereController::class, 'store'])->name('mat.store');
 
 
-Route::get('/note', [ExamenController::class, 'index'])->name('exam.index');
-Route::get('/note/create', [ExamenController::class, 'create'])->name('exam.create');
-Route::post('/note', [ExamenController::class, 'store'])->name('exam.store');
+Route::get('/note', [ExamenController::class, 'index'])
+    ->name('exam.index')
+    ->middleware('auth');
+Route::get('/note/create', [ExamenController::class, 'create'])
+    ->name('exam.create')
+    ->middleware('auth');
+Route::post('/note', [ExamenController::class, 'store'])
+    ->name('exam.store')
+    ->middleware('auth');
 
 
 
 
-Route::get('/exam/select-class', [ExamenController::class, 'selectClass'])->name('exam.select_class');
-Route::get('/exam/select-matiere', [ExamenController::class, 'selectMatiere'])->name('exam.select_matiere');
+Route::get('/exam/select-class', [ExamenController::class, 'selectClass'])
+    ->name('exam.select_class')
+    ->middleware('auth');
+Route::get('/exam/select-matiere', [ExamenController::class, 'selectMatiere'])
+    ->name('exam.select_matiere')
+    ->middleware('auth');
 
 
 
 
 // Route::get('/note/create', [ExamenController::class, 'create'])->name('notes.create');
-Route::post('/note/store', [ExamenController::class, 'store'])->name('notes.store');
+Route::post('/note/store', [ExamenController::class, 'store'])
+    ->name('notes.store')
+    ->middleware('auth');
 
 
 // Route::get('bulletin/{id_etudiant}', [ExamenController::class, 'showBulletin'])->name('bulletin.show');
-Route::get('/bulletin/{id_etudiant}/{id_classe}', [ExamenController::class, 'showBulletin'])->name('bulletin.show');
+Route::get('/bulletin/{id_etudiant}/{id_classe}', [ExamenController::class, 'showBulletin'])
+    ->name('bulletin.show')
+    ->middleware('auth');
 
