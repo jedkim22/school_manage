@@ -50,6 +50,15 @@ class ExamenController extends Controller
         'note' => 'nullable|numeric|min:0|max:20',
     ]);
 
+    // Vérifier si le coefficient existe pour cette matière et classe
+    $coefficient = Coefficient::where('id_matiere', $request->id_matiere)
+                            ->where('id_classe', $request->id_classe)
+                            ->first();
+
+    if (!$coefficient) {
+        return redirect()->back()->with('error', 'La matière sélectionnée n\'a pas encore de coefficient, veuillez se rediriger vers le coefficient et choisir le coefficient pour la matière.');
+    }
+
     // Enregistrer ou mettre à jour la note pour le trimestre sélectionné
     if ($request->note !== null) {
         Examen::updateOrCreate(

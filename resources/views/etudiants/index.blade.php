@@ -122,7 +122,7 @@
                     <thead class="table-dark">
                         <tr>
                             {{-- <td>ID</td> --}}
-                            {{-- <td>Matricule</td> --}}
+                            <td>Matricule</td>
                             <td>Nom</td>
                             <td>Prenom</td>
                             <td>Date de naissance</td>
@@ -135,7 +135,7 @@
                         @foreach ($etudiants as $etudiant)
                             <tr>
                                 {{-- <td>{{$etudiant->id}}</td> --}}
-                                {{-- <td>{{$etudiant->matricule}}</td> --}}
+                                <td>{{$etudiant->matricule}}</td>
                                 <td>{{$etudiant->nom}}</td>
                                 <td>{{$etudiant->prenom}}</td>
                                 <td>{{$etudiant->date_de_naissance}}</td>

@@ -70,6 +70,17 @@
             </div>
             <div class="tableau row">
             <div class="col-md-3" id="note-form">
+                @if(session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if(session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
                 <h3>Affecter une note</h3>
                 <form action="{{ route('notes.store') }}" method="POST">
                     @csrf
