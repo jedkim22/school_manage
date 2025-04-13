@@ -1,0 +1,81 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.container-fluid {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: #333;
+    color: #fff;
+    height: 100vh;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.sidebar .menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar .menu li {
+    padding: 15px;
+}
+
+.sidebar .menu li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.main--content {
+    flex: 1;
+    padding: 20px;
+}
+
+.card--container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card--wrapper {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.payment--card {
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 10px;
+    padding: 20px;
+    flex: 1 1 30%;
+}
+
+.card--header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ammount {
+    text-align: left;
+}
+
+.amount--value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 14px;
+    color: #777;
+}

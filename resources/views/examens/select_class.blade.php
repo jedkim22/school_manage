@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{{asset('bootstrap/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{asset('bootstrap/all.min.css') }}">
+    <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="sidebar">
+                    <div class="logo">
+                        <img src="img/pdp.jpg" alt=""><span>Hidan Ram.</span>
+                    </div>
+                    <ul class="menu">
+                        <li class="active">
+                            <a href="{{route('dash.index')}}">
+                                <i class="fa fa-compass tb"></i>
+                                <span class="tb">Tableau de bord</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('etudiants.index')}}">
+                                <i class="fas fa-user"></i>
+                                <span>Etudiants</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('matiere.index')}}">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Matières</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('coef.index')}}">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Coefficients</span>
+                            </a>
+                        </li><li>
+                            <a href="{{route('exam.index')}}">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Notes</span>
+                            </a>
+                        </li>
+                    </ul>
+            </nav>
+            <div class="main--content">
+                <div class="header--wrapper">
+                    <div class="header--title">
+                        <!-- <span>Gestion</span> -->
+                        <h2>Classes</h2>
+                    </div>
+                    <!-- <div class="user--info">
+                        <div class="search--box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" placeholder="Search">
+                        </div>
+                        <img src="img/pdp.jpg" alt="">
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    <div class="tableau row">
+        <div class="col-md-12">
+            <h4>Sélectionner une Classe</h4>
+            <div class="row">
+                @foreach($classes as $classe)
+                    <div class="col-md-4">
+                        <a href="{{ route('exam.select_matiere', ['id_classe' => $classe->id]) }}" class="btn btn-primary btn-block">
+                            Classe {{ $classe->nom }}
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
