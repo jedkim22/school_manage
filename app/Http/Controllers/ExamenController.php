@@ -8,6 +8,7 @@ use App\Models\Etudiant;
 use App\Models\Examen;
 use App\Models\Matiere;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class ExamenController extends Controller
 {
@@ -42,6 +43,26 @@ class ExamenController extends Controller
     }
 
     public function store(Request $request){
+        $currentDate = Carbon::now(); // Date actuelle
+        $trimesters = [
+            'Trimestre I' => '2024-12-31',
+            'Trimestre II' => '2025-05-31',
+            'Trimestre III' => '2025-08-30',
+        ];
+
+        $trimestre = $request->input('trimestre');
+
+        // Debugging
+        \Log::info('Current Date: ' . $currentDate);
+        \Log::info('Trimester Deadline: ' . $trimesters[$trimestre]);
+
+        // Vérifiez si la date limite pour le trimestre est dépassée
+        if (isset($trimesters[$trimestre]) && $currentDate->isBefore(Carbon::parse($trimesters[$trimestre]))) {
+            return redirect()->back()->withErrors(['message' => 'La date limite pour ajouter des notes pour ' . $trimestre . ' n\'est pas encore atteinte.']);
+        }
+
+
+
     $request->validate([
         'id_classe' => 'required|exists:classes,id',
         'id_matiere' => 'required|exists:matieres,id',
