@@ -33,31 +33,37 @@ class EtudiantController extends Controller{
     }
 
     public function store(Request $request)
-    {
-        $data = $request->validate([
-            'matricule' => 'required',
-            'nom' => 'required',
-            'prenom' => 'required',
-            'date_de_naissance' => 'required|date',
-            'adresse' => 'required',
-            'id_classe' => 'required|exists:classes,id'
-        ]);
+{
+    $data = $request->validate([
+        'matricule' => 'required|unique:etudiants,matricule',
+        'nom' => 'required',
+        'prenom' => 'required',
+        'date_de_naissance' => 'required|date|before:today|after:2000-01-01',
+        'adresse' => 'required',
+        'id_classe' => 'required|exists:classes,id'
+    ], [
+        'matricule.unique' => 'Le matricule a déjà été pris. Veuillez en choisir un autre.',
+        'date_de_naissance.after' => 'La date de naissance doit être une date après le 1er janvier 2000.',
+    ]);
 
-        Etudiant::create($data);
-        return redirect(route('etudiants.index'));
-    }
+    Etudiant::create($data);
+    return redirect(route('etudiants.index'));
+}
 
-    public function update(Request $request, $id)
+public function update(Request $request, $id)
 {
     $etudiant = Etudiant::findOrFail($id); // Récupérer l'étudiant par ID
 
     $data = $request->validate([
-        'matricule' => 'required',
+        'matricule' => 'required|unique:etudiants,matricule,' . $etudiant->id,
         'nom' => 'required',
         'prenom' => 'required',
-        'date_de_naissance' => 'required|date',
+        'date_de_naissance' => 'required|date|before:2010-01-01|after:2000-01-01',
         'adresse' => 'required',
         'id_classe' => 'required|exists:classes,id'
+    ], [
+        'matricule.unique' => 'Le matricule a déjà été pris. Veuillez en choisir un autre.',
+        'date_de_naissance.after' => 'Trop agé ou trop petit pour etre accepté.',
     ]);
 
     $etudiant->update($data); // Mettre à jour l'étudiant

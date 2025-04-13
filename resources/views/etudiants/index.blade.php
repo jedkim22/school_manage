@@ -75,15 +75,15 @@
                         @method('PUT')
                     @endif
 
-                    {{-- @if ($errors->any())
-                <div>
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif --}}
+                    @if ($errors->any())
+                        <div>
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="col">
                         <label for="matricule">Matricule</label>
                         <input class="form-control" type="text" name="matricule" value="{{ isset($etudiant) ? $etudiant->matricule : '' }}">
