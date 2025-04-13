@@ -110,15 +110,15 @@
                                     <td>{{ $noteTrimestres['Trimestre III'] !== null ? number_format($noteTrimestres['Trimestre III'], 2) : 'N/A' }}</td>
                                 </tr>
                             @endforeach
+                            <tr class="table-info"> <!-- Ligne pour les moyennes -->
+                                <td><strong>Moyenne</strong></td>
+                                <td></td> <!-- Colonne vide pour le coefficient -->
+                                <td><strong>{{ number_format($moyennesTrimestre['Trimestre I']['moyenne'], 2) }}</strong></td>
+                                <td><strong>{{ number_format($moyennesTrimestre['Trimestre II']['moyenne'], 2) }}</strong></td>
+                                <td><strong>{{ number_format($moyennesTrimestre['Trimestre III']['moyenne'], 2) }}</strong></td>
+                            </tr>
                         </tbody>
                     </table>
-
-                    <h3>Moyenne par trimestre :</h3>
-                    <ul>
-                        @foreach ($moyennesTrimestre as $trimestre => $data)
-                            <li>{{ $trimestre }} : {{ number_format($data['moyenne'], 2) }}</li>
-                        @endforeach
-                    </ul>
 
                     <h3>Moyenne générale de l'élève : {{ number_format($moyenneGenerale, 2) }}</h3>
                     <h3>Rang : {{ $rang }} / {{ $totalEtudiant }}</h3>
