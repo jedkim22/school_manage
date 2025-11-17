@@ -61,7 +61,7 @@
                     <div class="user--info">
                         <form action="{{ route('auth.logout') }}" method="POST">
                             @csrf
-                            <button type="submit" class="btn btn-danger">Logout</button>
+                            <button type="submit" class="fa fa-sign-out-alt"></button>
                         </form>
                         <img src="img/pdp.jpg" alt="">
                     </div>
@@ -96,7 +96,7 @@
                 <!-- Canvas for Chart -->
                 <br>
                 <div class="card--container">
-                    <canvas id="etudiantsParClasse" width="982" height="280" style="border: 1px solid rgb(0, 0, 0); display: block; box-sizing: border-box; height: 379px; width: 1010px;"></canvas>
+                    <canvas id="etudiantsParClasse" width="982" height="280" style="border: 1px solid rgba(0, 0, 0, 0); display: block; box-sizing: border-box; height: 379px; width: 1010px;"></canvas>
                 </div>
             </div>
         </div>
@@ -115,9 +115,10 @@
                 datasets: [{
                     label: 'Nombre d\'étudiants',
                     data: data,
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    borderWidth: 5
+                    backgroundColor: ['rgba(75,62,54, 0.5)','rgba(218, 61, 39, 0.5)', 'rgba(31, 153, 31, 0.5)'],
+                    borderColor: ['rgba(75,62,54, 1)','rgba(218, 61, 39, 1)', 'rgba(14, 51, 50, 1)'],
+                    barThickness : 100,
+                    borderWidth: 1
                 }]
             },
             options: {
