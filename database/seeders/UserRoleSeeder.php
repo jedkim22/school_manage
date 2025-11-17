@@ -15,7 +15,7 @@ class UserRoleSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@example.com'],
+            ['email' => 'admin@gmail.com'],
             [
                 'name' => 'Admin User',
                 'password' => Hash::make('password'),
@@ -27,7 +27,7 @@ class UserRoleSeeder extends Seeder
         $matiere = \App\Models\Matiere::firstOrCreate(['nom' => 'Mathématiques']);
 
         User::updateOrCreate(
-            ['email' => 'enseignant@example.com'],
+            ['email' => 'enseignant@gmail.com'],
             [
                 'name' => 'Enseignant User',
                 'password' => Hash::make('password'),

@@ -13,8 +13,8 @@
     <form action="{{ route('classe.store') }}" method="POST">
         @csrf
         <div class="mb-3">
-            <label for="name" class="form-label">Nom de la Classe</label>
-            <input type="text" class="form-control" id="name" name="name" required>
+            <label for="nom" class="form-label">Nom de la Classe</label>
+            <input type="text" class="form-control" id="nom" name="nom" required>
         </div>
         <button type="submit" class="btn btn-primary">Enregistrer</button>
         <a href="{{ route('classe.index') }}" class="btn btn-secondary">Annuler</a>

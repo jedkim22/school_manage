@@ -3,57 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="{{asset('bootstrap/bootstrap.min.css')}}">
-    <title>Document</title>
+    <link rel="stylesheet" href="{{asset('bootstrap/all.min.css') }}">
+    <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    <title>Classes</title>
 </head>
 <body>
-    
-<div class="container">
-    <h1>Liste des Classes</h1>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="sidebar">
+                    <div class="logo">
+                        <img src="img/pdp.jpg" alt=""><span>School Management</span>
+                    </div>
+                    <ul class="menu">
+                        <li>
+                            <a href="{{route('dash.index')}}">
+                                <i class="fa fa-compass"></i>
+                                <span>Tableau de bord</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('etudiants.index')}}">
+                                <i class="fas fa-user"></i>
+                                <span>Etudiants</span>
+                            </a>
+                        </li>
+                        <li class="active">
+                            <a href="{{ route('classes.index') }}">
+                                <i class="fas fa-users tb"></i>
+                                <span class="tb">Classes</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('matiere.index')}}">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Matières</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('coef.index')}}">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Coefficients</span>
+                            </a>
+                        </li><li>
+                            <a href="{{route('exam.select_class')}}">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Notes</span>
+                            </a>
+                        </li>
+                    </ul>
+            </nav>
 
-    <div class="row mb-3">
-        <div class="col-md-6">
-            <form action="{{ route('classe.index') }}" method="GET">
-                <div class="input-group">
-                    <input type="text" name="search" class="form-control" placeholder="Rechercher..." value="{{ request('search') }}">
-                    <button class="btn btn-primary" type="submit">Rechercher</button>
-                </div>
-            </form>
-        </div>
-        <div class="col-md-6 text-end">
-            <a href="{{ route('classe.create') }}" class="btn btn-success">Ajouter une Classe</a>
-        </div>
-    </div>
-
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Nom</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($classes as $classe)
-                <tr>
-                    <td>{{ $classe->name }}</td>
-                    <td>
-                        <a href="{{ route('classe.edit', $classe->id) }}" class="btn btn-primary btn-sm">Modifier</a>
-                        <form action="{{ route('classe.destroy', $classe->id) }}" method="POST" style="display: inline-block;">
+            <div class="main--content">
+                <div class="header--wrapper">
+                    <div class="header--title">
+                        <!-- <span>Gestion</span> -->
+                        <h2>Classes</h2>
+                    </div>
+                    <div class="user--info">
+                        <div class="search--box">
+                            <form action="{{route('classes.index')}}" method="GET" class="mb-3">
+                                <input type="text" name="search" value="{{request('search')}}">
+                                <button type="submit"><i class="fa-solid fa-search"></i></button>
+                            </form>
+                        </div>
+                        <a href="{{route('classes.index')}}"><i class="fa fa-sync"></i></a>
+                        <form action="{{ route('auth.logout') }}" method="POST">
                             @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette classe?')">Supprimer</button>
+                            <button type="submit" class="fa fa-sign-out-alt"></button>
                         </form>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+                        <img src="img/pdp.jpg" alt="">
+                    </div>
+                </div>
+            </div>
 
-    <div class="d-flex justify-content-center">
-        {{ $classes->links() }}
-    </div>
-</div>
+            <div class="tableau row">
+                <div class="col-md-3">
+                    <form action="{{ isset($classe) ? route('classes.update', $classe) : route('classes.store') }}" method="POST">
+                        @csrf
+                        @if (isset($classe))
+                            @method('PUT')
+                        @endif
+
+                        <div class="col">
+                            <label for="nom">Nom de la classe</label>
+                            <input class="form-control" type="text" name="nom" value="{{ isset($classe) ? $classe->nom : '' }}">
+                        </div>
+                        <button type="submit" class="btn btn-primary ad"> {{ isset($classe) ? 'Mettre à jour' : 'Ajouter' }}</button>
+                    </form>
+                </div>
+                <div class="col-md-9">
+                    <table class="table table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <td>Nom</td>
+                                <td>Actions</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($classes as $classe)
+                                <tr>
+                                    <td>{{ $classe->nom }}</td>
+                                    <td class="d-flex justify-content-around">
+                                        <form action="{{ route('classes.index') }}" method="GET">
+                                            <input type="hidden" name="edit_id" value="{{ $classe->id }}">
+                                            <button type="submit" value="Edit" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                        </form>
+                                        <form action="{{ route('classes.destroy', $classe->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette classe ?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger"><i class="fa fa-trash-alt"></i></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    {{$classes->links('pagination::bootstrap-5')}}
+                </div>
+            </div>
 </body>
 </html>

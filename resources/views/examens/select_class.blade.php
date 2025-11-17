@@ -14,7 +14,7 @@
         <div class="row">
             <nav class="sidebar">
                     <div class="logo">
-                        <img src="img/pdp.jpg" alt=""><span>Hidan Ram.</span>
+                        <img src="img/pdp.jpg" alt=""><span>School Management</span>
                     </div>
                     <ul class="menu">
                         <li class="active">
@@ -27,6 +27,12 @@
                             <a href="{{route('etudiants.index')}}">
                                 <i class="fas fa-user"></i>
                                 <span>Etudiants</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('classes.index')}}">
+                                <i class="fas fa-users"></i>
+                                <span>Classes</span>
                             </a>
                         </li>
                         <li>
@@ -54,13 +60,13 @@
                         <!-- <span>Gestion</span> -->
                         <h2>Classes</h2>
                     </div>
-                    <!-- <div class="user--info">
-                        <div class="search--box">
-                            <i class="fa-solid fa-search"></i>
-                            <input type="text" placeholder="Search">
-                        </div>
+                    <div class="user--info">
+                        <form action="{{ route('auth.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="fa fa-sign-out-alt"></button>
+                        </form>
                         <img src="img/pdp.jpg" alt="">
-                    </div> -->
+                    </div>
                 </div>
             </div>
         </div>

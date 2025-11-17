@@ -14,7 +14,7 @@
         <div class="row">
             <nav class="sidebar">
                 <div class="logo">
-                    <img src="img/pdp.jpg" alt=""><span>Hidan Ram.</span>
+                    <img src="img/pdp.jpg" alt=""><span>School Management</span>
                 </div>
                 <ul class="menu">
                     <li>
@@ -23,18 +23,24 @@
                             <span>Tableau de bord</span>
                         </a>
                     </li>
-                    <li>
-                        <a href="{{route('etudiants.index')}}">
-                            <i class="fas fa-user"></i>
-                            <span>Etudiants</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{route('matiere.index')}}">
-                            <i class="fas fa-chart-bar"></i>
-                            <span>Matières</span>
-                        </a>
-                    </li>
+                        <li>
+                            <a href="{{route('etudiants.index')}}">
+                                <i class="fas fa-user"></i>
+                                <span>Etudiants</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('classes.index')}}">
+                                <i class="fas fa-users"></i>
+                                <span>Classes</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{route('matiere.index')}}">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Matières</span>
+                            </a>
+                        </li>
                     <li>
                         <a href="{{route('coef.index')}}">
                             <i class="fas fa-briefcase"></i>
@@ -64,6 +70,10 @@
                             </form>
                         </div>
                         <a href="{{route('matiere.index')}}"><i class="fa fa-sync"></i></a>
+                        <form action="{{ route('auth.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="fa fa-sign-out-alt"></button>
+                        </form>
                         <img src="img/pdp.jpg" alt="">
                     </div>
                 </div>

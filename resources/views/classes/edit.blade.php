@@ -14,8 +14,8 @@
         @csrf
         @method('PUT')
         <div class="mb-3">
-            <label for="name" class="form-label">Nom de la Classe</label>
-            <input type="text" class="form-control" id="name" name="name" value="{{ $classe->name }}" required>
+            <label for="nom" class="form-label">Nom de la Classe</label>
+            <input type="text" class="form-control" id="nom" name="nom" value="{{ $classe->nom }}" required>
         </div>
         <button type="submit" class="btn btn-primary">Mettre à jour</button>
         <a href="{{ route('classe.index') }}" class="btn btn-secondary">Annuler</a>
