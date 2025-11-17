@@ -9,6 +9,7 @@ use App\Models\Examen;
 use App\Models\Matiere;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class ExamenController extends Controller
 {
@@ -27,6 +28,16 @@ class ExamenController extends Controller
     }
 
     public function create(Request $request){
+        $user = Auth::user();
+
+        // Vérifier si l'utilisateur est enseignant et limiter à sa matière
+        if ($user->role === 'enseignant') {
+            $id_matiere = $request->get('id_matiere');
+            if ($id_matiere != $user->matiere_id) {
+                return redirect()->back()->withErrors(['message' => 'Vous n\'êtes pas autorisé à accéder à cette matière.']);
+            }
+        }
+
         $id_matiere = $request->get('id_matiere');//recupere l'id de la classe
         $id_classe = $request->get('id_classe');
         $classes = Classe::find($id_classe);
@@ -44,6 +55,13 @@ class ExamenController extends Controller
 
     public function store(Request $request)
 {
+    $user = Auth::user();
+
+    // Vérifier si l'utilisateur est enseignant et limiter à sa matière
+    if ($user->role === 'enseignant' && $request->id_matiere != $user->matiere_id) {
+        return redirect()->back()->withErrors(['message' => 'Vous n\'êtes pas autorisé à ajouter des notes pour cette matière.']);
+    }
+
     $currentDate = Carbon::now(); // Date actuelle
     $trimesters = [
         'Trimestre I' => '2024-12-31',
@@ -101,8 +119,16 @@ class ExamenController extends Controller
     }
 
     public function selectMatiere(Request $request) {
+        $user = Auth::user();
         $id_classe = $request->get('id_classe');
-        $matieres = Matiere::all(); // Vous pouvez filtrer par classe si nécessaire
+
+        // Si l'utilisateur est enseignant, limiter aux matières qu'il enseigne
+        if ($user->role === 'enseignant') {
+            $matieres = Matiere::where('id', $user->matiere_id)->get();
+        } else {
+            $matieres = Matiere::all(); // Vous pouvez filtrer par classe si nécessaire
+        }
+
         return view('examens.select_matiere', compact('matieres', 'id_classe'));
     }
 

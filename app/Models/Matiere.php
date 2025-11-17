@@ -13,4 +13,8 @@ class Matiere extends Model
     public function coefficients(){
         return $this->hasMany(Coefficient::class, 'id_matiere');
     }
+
+    public function users(){
+        return $this->hasMany(User::class);
+    }
 }
