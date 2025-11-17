@@ -30,11 +30,12 @@ class ExamenController extends Controller
     public function create(Request $request){
         $user = Auth::user();
 
-        // Vérifier si l'utilisateur est enseignant et limiter à sa matière
+        // Vérifier si l'utilisateur est enseignant et limiter à sa matière et classe
         if ($user->role === 'enseignant') {
             $id_matiere = $request->get('id_matiere');
-            if ($id_matiere != $user->matiere_id) {
-                return redirect()->back()->withErrors(['message' => 'Vous n\'êtes pas autorisé à accéder à cette matière.']);
+            $id_classe = $request->get('id_classe');
+            if ($id_matiere != $user->matiere_id || $id_classe != $user->classe_id) {
+                return redirect()->back()->withErrors(['message' => 'Vous n\'êtes pas autorisé à accéder à cette matière ou classe.']);
             }
         }
 
@@ -114,7 +115,12 @@ class ExamenController extends Controller
 }
 
     public function selectClass() {
-        $classes = Classe::all(); // Assurez-vous d'avoir un modèle Classe
+        $user = Auth::user();
+        if ($user->role === 'enseignant') {
+            $classes = Classe::where('id', $user->classe_id)->get();
+        } else {
+            $classes = Classe::all(); // Assurez-vous d'avoir un modèle Classe
+        }
         return view('examens.select_class', compact('classes'));
     }
 
@@ -122,9 +128,13 @@ class ExamenController extends Controller
         $user = Auth::user();
         $id_classe = $request->get('id_classe');
 
-        // Si l'utilisateur est enseignant, limiter aux matières qu'il enseigne
+        // Si l'utilisateur est enseignant, limiter aux matières qu'il enseigne et à sa classe
         if ($user->role === 'enseignant') {
             $matieres = Matiere::where('id', $user->matiere_id)->get();
+            // Vérifier si la classe correspond à celle de l'enseignant
+            if ($user->classe_id != $id_classe) {
+                return redirect()->back()->withErrors(['message' => 'Vous n\'êtes pas autorisé à accéder à cette classe.']);
+            }
         } else {
             $matieres = Matiere::all(); // Vous pouvez filtrer par classe si nécessaire
         }

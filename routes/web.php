@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CoefficientController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EnseignantController;
 use App\Http\Controllers\EtudiantController;
 use App\Http\Controllers\ClasseController;
 use App\Http\Controllers\ExamenController;
@@ -30,26 +31,27 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth');
 
 Route::resource('etudiants', EtudiantController::class)
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
 Route::resource('classes', ClasseController::class)
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
+Route::resource('enseignants', EnseignantController::class)
+    ->middleware(['auth', 'role:admin']);
 
 
 Route::get('/coefficient', [CoefficientController::class, 'index'])
     ->name('coef.index')
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
 Route::get('/coefficient/create', [CoefficientController::class, 'create'])
     ->name('coef.create')
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
 Route::post('/coefficient', [CoefficientController::class, 'store'])
     ->name('coef.store')
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
 Route::get('/coefficients/{id_classe}/{id_matiere}', [CoefficientController::class, 'getCoefficient'])
-    ->middleware('auth');
-
+    ->middleware(['auth', 'role:admin']);
 
 Route::resource('/matiere', MatiereController::class)
-    ->middleware('auth');
+    ->middleware(['auth', 'role:admin']);
 // Route::get('/matiere', [MatiereController::class, 'index'])->name('mat.index');
 // Route::get('/matiere/create', [MatiereController::class, 'create'])->name('mat.create');
 // Route::post('/matiere', [MatiereController::class, 'store'])->name('mat.store');

@@ -46,13 +46,18 @@
                                 <i class="fas fa-briefcase"></i>
                                 <span>Coefficients</span>
                             </a>
-                        </li><li>
+                        <li>
                             <a href="{{route('exam.select_class')}}">
                                 <i class="fas fa-question-circle"></i>
                                 <span>Notes</span>
                             </a>
                         </li>
                         <li>
+                            <a href="{{route('enseignants.index')}}">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Enseignants</span>
+                            </a>
+                        </li>
                     </ul>
             </nav>
 

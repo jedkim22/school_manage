@@ -25,6 +25,7 @@
                             <span class="tb">Tableau de bord</span>
                         </a>
                     </li>
+                    @if(Auth::user()->role === 'admin')
                     <li>
                         <a href="{{ route('etudiants.index') }}">
                             <i class="fas fa-user"></i>
@@ -55,6 +56,20 @@
                             <span>Notes</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('enseignants.index') }}">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Enseignants</span>
+                        </a>
+                    </li>
+                    @else
+                    <li>
+                        <a href="{{ route('exam.select_class') }}">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Notes</span>
+                        </a>
+                    </li>
+                    @endif
                 </ul>
             </nav>
 

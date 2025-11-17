@@ -26,6 +26,9 @@ class UserRoleSeeder extends Seeder
         // Créer une matière si elle n'existe pas
         $matiere = \App\Models\Matiere::firstOrCreate(['nom' => 'Mathématiques']);
 
+        // Créer une classe si elle n'existe pas
+        $classe = \App\Models\Classe::firstOrCreate(['nom' => 'Classe A']);
+
         User::updateOrCreate(
             ['email' => 'enseignant@gmail.com'],
             [
@@ -33,6 +36,7 @@ class UserRoleSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'role' => 'enseignant',
                 'matiere_id' => $matiere->id,
+                'classe_id' => $classe->id,
             ]
         );
     }

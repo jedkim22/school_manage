@@ -23,6 +23,7 @@ class User extends Authenticatable
         'password',
         'role',
         'matiere_id',
+        'classe_id',
     ];
 
     /**
@@ -51,5 +52,10 @@ class User extends Authenticatable
     public function matiere()
     {
         return $this->belongsTo(Matiere::class);
+    }
+
+    public function classe()
+    {
+        return $this->belongsTo(Classe::class);
     }
 }
